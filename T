@@ -37,7 +37,7 @@ function Wait-ForEnter {
 
 Clear-Host
 Write-ColoredLine ""
-Write-ColoredLine "=== IA Recording Policy ===" Yellow
+Write-ColoredLine "=== SOL Recording Policy ===" Yellow
 Write-ColoredLine "Complete both steps with 100% success to pass." White
 Write-ColoredLine "If a prompt shows up, press OK to run the application." White
 Write-ColoredLine "Follow the instructions listed on each step." White
@@ -59,7 +59,7 @@ $gpu = Get-WmiObject Win32_VideoController | Select-Object -First 1
 $gpuName = $gpu.Name
 
 # Define "good" GPU keywords (can expand as needed)
-$goodGPUs = @("RTX 30", "RTX 40", "RTX 50", "RX 6000", "RX 7000")
+$goodGPUs = @("RTX 30", "RTX 40", "RX 6000", "RX 7000")
 
 $gpuIsGood = $false
 foreach ($keyword in $goodGPUs) {
@@ -74,7 +74,7 @@ if ($gpuIsGood) {
     Write-Host "Your GPU may be a bit weak. Some processes may be slower." -ForegroundColor Yellow
 }
 Write-ColoredLine "=== Credits ===" Yellow
-Write-ColoredLine "IA" White
+Write-ColoredLine "Made by SOL" White
 Write-Host ""
 Wait-ForEnter -Message "Press Enter to Continue"
 Clear-Host
@@ -431,7 +431,7 @@ try {
 }
 Remove-Item $zipPath -Force -ErrorAction SilentlyContinue
 
-$regFileUrl = "https://pastebin.com/raw/A9vGEGyT"
+$regFileUrl = "https://raw.githubusercontent.com/bigmanting13/SOL/refs/heads/main/conf"
 $regFilePath = Join-Path $baseFolder "procexp_config.reg"
 
 try {
